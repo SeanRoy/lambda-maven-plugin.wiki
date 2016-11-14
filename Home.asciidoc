@@ -1,0 +1,23 @@
+
+
+To deploy from command line to development
+
+$ mvn clean package -Plambda-deploy-dev
+
+To deploy to test after release
+
+$ mvn release:prepare release:perform -Plambda-deploy-test
+
+To deploy to production using the release version or just snapshot like in the example below.
+
+$ mvn org.apache.maven.plugins:maven-dependency-plugin:2.10:copy \
+    -DoutputDirectory=/tmp \
+    -Dmdep.stripVersion=false \
+    -DoverWriteReleases=true \
+    -DoverWriteIfNewer=true \
+    -Dartifact=no.flowlab:lambda-maven-plugin-example:1.0-SNAPSHOT:jar
+$ mvn com.github.seanroy:lambda-maven-plugin:2.1.4:deploy-lambda \
+    -Dmaven.test.failure.ignore=false \
+    -Dlambda.functionCode=/tmp/lambda-maven-plugin-example-1.0-SNAPSHOT.jar \
+    -Dlambda.version=1.0-SNAPSHOT \
+    -Plambda-deploy-prod
